@@ -71,9 +71,9 @@ fieldset{display:flex;margin:0;padding:0;border:2px solid #000}
 #grid[data-size=side] .cap{display:none}
 .is-grey .shot img{filter:grayscale(1)}
 #grid{margin-bottom:clamp(48px,7vw,96px)}
-@media(max-width:600px){#grid[data-size=big]{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#grid[data-size=big]{grid-template-columns:minmax(0,1fr)}.ctl label:has(#size-big){display:none}}
 </style>
-  <div class="wrap hero"><h1>Pokémon thumbnails that stand out</h1><p class="intro">I design YouTube thumbnails for Pokémon creators, including MevLad VGC and The <span style="white-space:nowrap">0-2</span> Drop.</p></div>
+  <div class="wrap hero"><h1>Pokémon thumbnails</h1><p class="intro">I design YouTube thumbnails for Pokémon creators, including MevLad VGC and The <span style="white-space:nowrap">0-2</span> Drop.</p></div>
   <div class="wrap">
     <button class="shot" data-i="0" aria-label="Open A World Champion BROKE Reg M-D"><img src="img/-bLdjXExyi4.webp" width="1280" height="720" alt="Thumbnail for A World Champion BROKE Reg M-D (ft. Justin Tang)"></button>
     <div class="cap"><b>A World Champion BROKE Reg M-D (ft. Justin Tang)</b><span>MevLad VGC, 29K views</span></div>
@@ -278,6 +278,11 @@ const show=first=>{
 addEventListener('hashchange',show);show(true);
 
 document.querySelectorAll('[name=size]').forEach(r=>r.addEventListener('change',()=>$('grid').dataset.size=r.value));
+// On phones Large and Feed look the same, so Large is hidden and Feed takes its place
+const phone=matchMedia('(max-width:600px)');let swapped=false;
+const setSize=v=>{$('size-'+v).checked=true;$('grid').dataset.size=v};
+const fitSize=()=>{if(phone.matches&&$('size-big').checked){swapped=true;setSize('feed')}else if(!phone.matches&&swapped){swapped=false;if($('size-feed').checked)setSize('big')}};
+phone.addEventListener('change',fitSize);fitSize();
 $('grey').addEventListener('change',e=>$('v-work').classList.toggle('is-grey',e.target.checked));
 
 let at=0;const box=$('box');
